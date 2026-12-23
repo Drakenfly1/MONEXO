@@ -1,3 +1,4 @@
+import { Title } from "./Title";
 import { Link } from "react-router-dom";
 
 import { Plane } from "lucide-react";
@@ -6,13 +7,10 @@ import { Preview } from "../components/Preview";
 export function Showcase() {
   return (
     <section>
-      <h2>
-        Tout voir en
-        <br /> un coup d’œil
-      </h2>
+      <Title lines={["Tout voir en", "un coup d’œil"]} />
       <div className="show">
         <Link to="/app">
-          <h3>Un tableau de bord pour tout suivre.</h3>Explorer la démo ↗
+          <h3>Un tableau de bord pour tout suivre.</h3>Explorer la démo
           <Stars />
         </Link>
         <div>
@@ -30,7 +28,7 @@ export function Showcase() {
         </Link>
         <Link to="/app/objectif">
           <Plane />
-          <h3>Prochaine étape, le Japon.</h3>600 € à épargner →
+          <h3>Prochaine étape, le Japon.</h3>600 € à épargner
         </Link>
       </div>
     </section>

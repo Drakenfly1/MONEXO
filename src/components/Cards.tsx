@@ -1,10 +1,11 @@
+import { Title } from "./Title";
 import { Link } from "react-router-dom";
 
 import {
   ChartNoAxesColumn,
   Wallet,
   Target,
-  Sparkles,
+  Calculator,
   Users,
 } from "lucide-react";
 export const features = [
@@ -25,7 +26,7 @@ export const features = [
   ],
   [Users, "Famille", "Distinguez les contributions de chaque membre du foyer."],
   [
-    Sparkles,
+    Calculator,
     "Assistant",
     "Estimez ce que vous pouvez encore dépenser ce mois-ci.",
   ],
@@ -34,7 +35,7 @@ export function Cards() {
   return (
     <section className="deck">
       <div className="stage">
-        <h2>Vos finances au quotidien</h2>
+        <Title lines={["Vos finances au quotidien"]} />
         <div className="cards fan">
           {features.map(([Icon, title, body], i) => (
             <div key={title}>

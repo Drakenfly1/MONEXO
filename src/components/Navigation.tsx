@@ -1,3 +1,4 @@
+import { Title } from "./Title";
 import { Stars } from "./Stars";
 import { Link, NavLink } from "react-router-dom";
 import { useState } from "react";
@@ -14,9 +15,9 @@ export function Logo() {
   return (
     <Link className="logo" to="/">
       <svg width="36" height="29" viewBox="0 0 36 29">
-        <path fill="#397bff" d="M0 26 10 3H17L8 26Z" />
-        <path fill="#88bcff" d="M10 3H17L26 26H19Z" />
-        <path fill="#57e4c0" d="M15 16 23 3H29L36 26H28L25 13L19 26Z" />
+        <path fill="#4b44f0" d="M0 26 10 3H17L8 26Z" />
+        <path fill="#c9c6ff" d="M10 3H17L26 26H19Z" />
+        <path fill="#b4a9ff" d="M15 16 23 3H29L36 26H28L25 13L19 26Z" />
       </svg>
       MONEXO
     </Link>
@@ -63,7 +64,7 @@ export function Footer() {
     <footer>
       <Stars />
       <Logo />
-      <h2>À vous de jouer.</h2>
+      <Title lines={["À vous de jouer."]} />
       <p>
         Explorez MONEXO avec des données de démonstration.
         <br />

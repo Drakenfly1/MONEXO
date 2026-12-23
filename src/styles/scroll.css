@@ -11,6 +11,11 @@
     opacity: 1;
   }
 }
+@keyframes letter {
+  from {
+    translate: 0 115%;
+  }
+}
 @keyframes lift {
   from {
     translate: var(--x, 0) var(--y, 70px);
@@ -138,12 +143,14 @@
     .ribbon strong:nth-child(5) {
       --delay: 20%;
     }
-    section:not(.banner) h2,
-    footer h2 {
-      --y: 55px;
-      animation: lift var(--ease-out) both;
-      animation-timeline: view();
-      animation-range: cover 1% cover 36%;
+    .title {
+      view-timeline: --title;
+    }
+    .title .word > span {
+      animation: letter var(--ease-out) both;
+      animation-timeline: --title;
+      animation-range: cover calc(4% + var(--i) * 0.6%) cover
+        calc(18% + var(--i) * 0.6%);
     }
     .banner {
       view-timeline: --tags;

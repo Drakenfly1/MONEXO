@@ -48,7 +48,7 @@ export function Dashboard() {
     <main>
       <div className="bar">
         <Logo />
-        <Link to="/tarifs">Démo locale · {plans[plan]} ↗</Link>
+        <Link to="/tarifs">Démo locale · {plans[plan]}</Link>
       </div>
       <div className="tabs">
         {tabs.map((t, i) => (

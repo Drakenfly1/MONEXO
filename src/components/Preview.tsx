@@ -52,8 +52,8 @@ export function Preview() {
           <svg viewBox="0 0 420 148">
             <defs>
               <linearGradient id="fill" x2="0" y2="1">
-                <stop stopColor="#387bff" stopOpacity=".55" />
-                <stop offset="1" stopColor="#387bff" stopOpacity="0" />
+                <stop stopColor="#4b44f0" stopOpacity=".55" />
+                <stop offset="1" stopColor="#4b44f0" stopOpacity="0" />
               </linearGradient>
             </defs>
             {[25, 65, 105, 145].map((y) => (
@@ -66,20 +66,20 @@ export function Preview() {
             ))}
             <path
               fill="url(#fill)"
-              stroke="#5794ff"
+              stroke="#7d78ff"
               strokeWidth="3"
               d="M0 112 Q25 120 48 80 T100 83 T158 94 T220 60 T280 69 T340 43 T420 14 V155H0"
             />
             <path
               fill="none"
-              stroke="#57e4c0"
+              stroke="#b4a9ff"
               strokeWidth="2"
               d="M0 126 Q40 80 90 112 T170 95 T245 101 T310 85 T420 68"
             />
           </svg>
         </article>
         <article>
-          Objectif　↗<h3>Voyage au Japon</h3>2 400 € sur 3 000 €
+          Objectif<h3>Voyage au Japon</h3>2 400 € sur 3 000 €
           <progress value="80" max="100" />
           80 % atteint
         </article>

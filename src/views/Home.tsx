@@ -48,7 +48,7 @@ export function Home() {
             <br /> argent ?
           </h2>
           <p>Chaque achat est relié à votre budget mensuel.</p>
-          <Link to="/fonctionnalites">Découvrir les fonctionnalités →</Link>
+          <Link to="/fonctionnalites">Découvrir les fonctionnalités</Link>
         </div>
         <div>
           {[...categories, "Épargne"].map((x) => (

@@ -1,9 +1,10 @@
+import { Title } from "./Title";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 export function AI() {
   return (
     <section>
-      <h2>Un assistant pour vos décisions</h2>
+      <Title lines={["Un assistant pour vos décisions"]} />
       <p>Combien puis-je encore dépenser ce mois-ci ?</p>
       <div className="flow">
         <div>

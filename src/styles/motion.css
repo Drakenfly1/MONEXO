@@ -2,7 +2,7 @@
   --ease-out: cubic-bezier(0.2, 0.75, 0.22, 1);
 }
 :focus-visible {
-  outline: 3px solid #57e4c0;
+  outline: 3px solid #b4a9ff;
   outline-offset: 5px;
 }
 .paused *,
@@ -23,7 +23,7 @@
   from {
     opacity: 0.45;
     translate: 0 4px;
-    color: #57e4c0;
+    color: #b4a9ff;
   }
 }
 @keyframes chart {
@@ -72,7 +72,7 @@
     transition: background-color 0.2s;
   }
   .row:hover {
-    background: #1854c41a;
+    background: #3029b01a;
   }
   .btn:active,
   .outline:active,
@@ -101,7 +101,7 @@
     left: 0;
     width: 100%;
     height: 2px;
-    background: #57e4c0;
+    background: #b4a9ff;
     scale: 0 1;
     transition: scale 0.24s var(--ease-out);
   }
@@ -128,7 +128,7 @@
   .flow article:hover,
   .show > a:hover {
     translate: 0 -4px;
-    border-color: #5794ff;
+    border-color: #7d78ff;
   }
   @supports (transition-behavior: allow-discrete) {
     dialog,
