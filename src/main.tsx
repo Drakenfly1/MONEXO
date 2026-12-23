@@ -69,7 +69,12 @@ function Header() {
       <Link className="btn" to="/app">
         Mon espace
       </Link>
-      <button className="menu" aria-label="Menu" onClick={() => set(!open)}>
+      <button
+        className="menu"
+        aria-label="Menu"
+        aria-expanded={open}
+        onClick={() => set(!open)}
+      >
         {open ? <X /> : <Menu />}
       </button>
     </header>
@@ -198,13 +203,24 @@ function Cards() {
   return (
     <section>
       <h2>Vos finances au quotidien</h2>
-      <div className="cards">
+      <div className="cards fan">
         {features.map(([Icon, title, body], i) => (
           <motion.div
             key={title}
-            initial={{ opacity: 0, y: 45, rotate: (i - 2) * 7 }}
-            whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-            transition={{ delay: i * 0.06 }}
+            initial={{
+              opacity: 0,
+              x: [60, -60, 90, 0, -90][i],
+              y: 45,
+              rotate: [7, -7, -7, 0, 7][i],
+            }}
+            viewport={{ once: true }}
+            whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
+            transition={{
+              type: "spring",
+              damping: 19,
+              stiffness: 105,
+              delay: i * 0.045,
+            }}
           >
             <Link
               to={
@@ -234,12 +250,54 @@ function AI() {
       <p>Combien puis-je encore dépenser ce mois-ci ?</p>
       <div className="flow">
         <div>
-          {["Revenus", "Budget", "Dépenses", "Objectifs"].map((x) => (
-            <article key={x}>{x}</article>
+          {["Revenus", "Budget", "Dépenses", "Objectifs"].map((x, i) => (
+            <article key={x}>
+              {x}
+              <small>
+                {
+                  [
+                    "3 800 € reçus",
+                    "2 500 € prévus",
+                    "2 150 € dépensés",
+                    "80 % du voyage",
+                  ][i]
+                }
+              </small>
+            </article>
           ))}
         </div>
-        <span />
-        <Link to="/app/assistant">IA</Link>
+        <svg
+          className="bus"
+          viewBox="0 0 180 200"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {[1, -1].map((d) => (
+            <path
+              key={d}
+              d={`M0 ${100 + d * 58} H58 q18 0 18 ${-d * 18} v${-d * 22} q0 ${-d * 18} 18 ${-d * 18} H180`}
+            />
+          ))}
+        </svg>
+        <Link to="/app/assistant" aria-label="Simuler mon budget">
+          <svg className="chip" viewBox="-150 -150 300 300" aria-hidden="true">
+            {Array.from({ length: 4 }, (_, n) => (
+              <g key={n} transform={"rotate(" + 90 * n + ")"}>
+                {Array.from({ length: 11 }, (_, i) => {
+                  const x = 7 * i - 35,
+                    y = 78 + ((i * 23 + n * 13) % 51);
+                  return (
+                    <g key={i}>
+                      <path d={`M${x} 40V62l${x * 0.65} 16V${y}`} />
+                      <circle cx={x * 1.65} cy={y} r="1.7" />
+                    </g>
+                  );
+                })}
+              </g>
+            ))}
+          </svg>
+          IA
+        </Link>
       </div>
       <Link className="btn" to="/app/assistant">
         Tester le simulateur <ArrowRight />
@@ -284,12 +342,15 @@ function Home() {
       </div>
       <section className="banner">
         <div>
-          <h2>Où va votre argent ?</h2>
+          <h2>
+            Où va votre
+            <br /> argent ?
+          </h2>
           <p>Chaque achat est relié à votre budget mensuel.</p>
           <Link to="/fonctionnalites">Découvrir les fonctionnalités →</Link>
         </div>
         <div>
-          {categories.map((x) => (
+          {[...categories, "Épargne"].map((x) => (
             <span key={x}>{x}</span>
           ))}
         </div>
@@ -726,6 +787,11 @@ function Site() {
         <Stars />
         <Logo />
         <h2>À vous de jouer.</h2>
+        <p>
+          Explorez MONEXO avec des données de démonstration.
+          <br />
+          Sans inscription ni carte bancaire.
+        </p>
         <Link className="btn" to="/app">
           Explorer la démo <ArrowUpRight />
         </Link>
@@ -750,10 +816,14 @@ createRoot(document.getElementById("root")!).render(
 function Showcase() {
   return (
     <section>
-      <h2>Tout voir en un coup d’œil</h2>
+      <h2>
+        Tout voir en
+        <br /> un coup d’œil
+      </h2>
       <motion.div
         className="show"
         initial={{ y: 50, opacity: 0 }}
+        viewport={{ once: true }}
         whileInView={{ y: 0, opacity: 1 }}
       >
         <Link to="/app">
@@ -764,6 +834,11 @@ function Showcase() {
           <Preview />
         </div>
         <Link to="/app/budget">
+          <div className="receipts">
+            {["Courses −32 €", "Train −48 €", "Café −4 €"].map((x) => (
+              <span key={x}>{x}</span>
+            ))}
+          </div>
           <h3>Gardez le cap</h3>Budget mensuel · 86 %
           <progress value={86} max={100} />
           350 € disponibles
