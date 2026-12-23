@@ -9,7 +9,17 @@ Prototype français de gestion de finances personnelles. Node 22.12+ et npm.
 
 ## Architecture
 
-React Router sépare la vitrine, les tarifs et /app dans src/main.tsx. Motion et src/style.css gèrent les transitions. Les graphiques publics illustrent un scénario fixe. src/finance.ts conserve les écritures en centimes dans Zustand et localStorage. Le solde initial de 10 830 € est augmenté de toutes les écritures. Les flux et le budget portent sur le mois sélectionné. Le plafond est commun aux mois. L’objectif suit une épargne externe.
+Le frontend suit une organisation MVC adaptée à React. Le point d’entrée `src/main.tsx` initialise React Router, Motion et les styles.
+
+- `src/models/` contient les écritures, agrégats, offres et données persistées.
+- `src/controllers/` relie les actions de l’utilisateur aux modèles, prépare les analyses et suspend les animations hors écran.
+- `src/views/` assemble les écrans et les routes publiques et privées de démonstration.
+- `src/components/` regroupe les éléments réutilisables, de la navigation aux formulaires.
+- `src/styles/` sépare la présentation de base et les transitions interactives.
+
+Avec Vite en cours d’exécution, lancer `node motion-test.mjs` pour vérifier le défilement, les préférences de mouvement, la navigation clavier et la suppression d’une opération. Les animations liées à la position de défilement utilisent les timelines CSS lorsque le navigateur les prend en charge. Sinon, les sections restent lisibles sans cet effet.
+
+Les graphiques publics illustrent un scénario fixe. `src/models/finance.ts` conserve les écritures en centimes dans Zustand et localStorage. Le solde initial de 10 830 € est augmenté de toutes les écritures. Les flux et le budget portent sur le mois sélectionné. Le plafond est commun aux mois. L’objectif suit une épargne externe.
 
 ## Limites de la démo
 
