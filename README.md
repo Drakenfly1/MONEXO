@@ -28,3 +28,7 @@ Données fictives uniquement. Profil unique sans authentification. Family distin
 ## Passage en production
 
 Remplacer le stockage local par Supabase Auth et des tables PostgreSQL pour foyers, membres, écritures, plafonds, objectifs et abonnements avec politiques RLS par foyer. Remplacer billing.checkout par un appel authentifié à une Edge Function qui sélectionne le prix côté serveur. Vérifier les signatures des webhooks et dédupliquer leurs événements avant de mettre à jour les droits. Contrôler les droits côté serveur à chaque accès protégé. Ne jamais exposer les clés privées au navigateur.
+
+## Tableau de bord
+
+Le graphique présente le solde après chaque opération du mois, dans l’ordre chronologique. À date égale, il conserve l’ordre de saisie. Le solde actuel comprend toutes les opérations, indépendamment du filtre. Le filtre de catégorie et la recherche affectent uniquement la liste. Lancer `node dashboard-test.mjs` avec Vite sur le port 5173 pour vérifier la modification, la persistance et les filtres.

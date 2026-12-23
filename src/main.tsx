@@ -15,3 +15,4 @@ createRoot(document.getElementById("root")!).render(
   </MotionConfig>,
 );
 import "./styles/scroll.css";
+import "./styles/dashboard.css";

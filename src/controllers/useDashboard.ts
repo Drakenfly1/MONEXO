@@ -17,7 +17,25 @@ export function useDashboard() {
   const page = useLocation().pathname.split("/")[2] || "";
   const remaining = budget - spent;
 
+  const [editing, edit] = useState<Entry>();
+  const [categoryFilter, choose] = useState("");
+  const history = [
+    {
+      name: "Solde initial",
+      value: totals(
+        entries.filter((e) => e.date.slice(0, 7) < month),
+        month,
+      ).balance,
+    },
+  ];
+  current.sort((a, b) => a.date.localeCompare(b.date));
+  for (const item of current)
+    history.push({
+      name: item.name,
+      value: history.at(-1)!.value + item.amount,
+    });
   const visible = current
+    .filter((e) => !categoryFilter || e.category === categoryFilter)
     .filter((e) => e.name.toLowerCase().includes(filter.toLowerCase()))
     .reverse();
   const setLimit = (key: "budget" | "saved" | "goal", value: number) =>
@@ -33,20 +51,21 @@ export function useDashboard() {
     const f = new FormData(e.currentTarget),
       category = String(f.get("cat")),
       date = String(f.get("date"));
+    const item = {
+      name: String(f.get("name")),
+      date,
+      category,
+      person: String(f.get("person") || editing?.person || "Camille"),
+      amount:
+        Math.round(Number(f.get("amount")) * 100) *
+        (category === "Revenu" ? 1 : -1),
+    };
     useBook.setState({
-      entries: [
-        ...entries,
-        {
-          name: String(f.get("name")),
-          person: String(f.get("person") || "Camille"),
-          date,
-          category,
-          amount:
-            Math.round(Number(f.get("amount")) * 100) *
-            (category === "Revenu" ? 1 : -1),
-        },
-      ],
+      entries: editing
+        ? entries.map((e) => (e === editing ? item : e))
+        : [...entries, item],
     });
+    choose("");
     setMonth(date.slice(0, 7));
     setFilter("");
     e.currentTarget.reset();
@@ -74,6 +93,11 @@ export function useDashboard() {
     );
   return {
     modal,
+    history,
+    editing,
+    edit,
+    categoryFilter,
+    choose,
     budget,
     plan,
     saved,
