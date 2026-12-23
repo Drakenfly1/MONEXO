@@ -1,0 +1,342 @@
+/* Chaque scène est mesurée sur son conteneur immobile. Ses enfants
+   avancent et reculent ensemble, sans interception de la molette. */
+@keyframes unfold {
+  from {
+    transform: translate3d(var(--x, 0), var(--y, 70px), 0)
+      rotate(var(--angle, 0deg)) scale(var(--size, 0.94));
+    opacity: var(--start, 0.08);
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes lift {
+  from {
+    translate: var(--x, 0) var(--y, 70px);
+    opacity: var(--start, 0.12);
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@keyframes light {
+  from {
+    opacity: 0;
+    scale: 0.2 0.05;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes wires {
+  from {
+    clip-path: circle(12%);
+  }
+  to {
+    clip-path: circle(72%);
+  }
+}
+@keyframes departure {
+  to {
+    translate: 0 110px;
+    scale: 0.88;
+    opacity: 0.12;
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 210px;
+  }
+}
+@keyframes beam-shift {
+  to {
+    rotate: 10deg;
+    opacity: 0.18;
+  }
+}
+@keyframes perspective-in {
+  from {
+    rotate: x 13deg;
+    scale: 0.93;
+  }
+  to {
+    rotate: x 0deg;
+    scale: 1;
+  }
+}
+@keyframes flight {
+  from {
+    translate: -55px 70px;
+    rotate: -30deg;
+    opacity: 0;
+  }
+  to {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero {
+      view-timeline: --intro;
+    }
+    .hero :is(h1, p, .actions) {
+      animation: departure linear both;
+      animation-timeline: --intro;
+      animation-range: cover 48% cover 75%;
+    }
+    .hero > .stars {
+      animation: drift linear both;
+      animation-timeline: --intro;
+      animation-range: cover 40% cover 100%;
+    }
+    .hero .beam {
+      animation: beam-shift linear both;
+      animation-timeline: --intro;
+      animation-range: cover 48% cover 85%;
+    }
+    .hero .frame {
+      animation: perspective-in linear both;
+      animation-timeline: --intro;
+      animation-range: cover 48% cover 67%;
+      transform-origin: center top;
+    }
+    .hero .panes article {
+      --start: 0.6;
+      --y: 35px;
+      animation: lift linear both;
+      animation-timeline: --intro;
+      animation-range: cover 46% cover 61%;
+    }
+    .hero .panes article:first-child {
+      --x: -32px;
+    }
+    .hero .panes article:last-child {
+      --x: 32px;
+    }
+    .hero + .ribbon {
+      view-timeline: --logos;
+    }
+    .hero + .ribbon strong {
+      animation: unfold var(--ease-out) both;
+      animation-timeline: --logos;
+      animation-range: cover var(--delay, 0%) cover calc(var(--delay, 0%) + 26%);
+    }
+    :is(.ribbon strong, .flow article, .receipts span):nth-child(2) {
+      --delay: 5%;
+    }
+    :is(.ribbon strong, .flow article, .receipts span):nth-child(3) {
+      --delay: 10%;
+    }
+    :is(.ribbon strong, .flow article):nth-child(4) {
+      --delay: 15%;
+    }
+    .ribbon strong:nth-child(5) {
+      --delay: 20%;
+    }
+    section:not(.banner) h2,
+    footer h2 {
+      --y: 55px;
+      animation: lift var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: cover 1% cover 36%;
+    }
+    .banner {
+      view-timeline: --tags;
+    }
+    .banner > div:first-child {
+      --x: -12%;
+      animation: lift var(--ease-out) both;
+      animation-timeline: --tags;
+      animation-range: cover 2% cover 35%;
+    }
+    .banner span {
+      --y: -170px;
+      animation:
+        sway 4s ease-in-out infinite alternate,
+        lift var(--ease-out) both;
+      animation-timeline: auto, --tags;
+      animation-range:
+        normal,
+        cover var(--drop, 6%) cover calc(var(--drop, 6%) + 28%);
+    }
+    .banner span:nth-child(2) {
+      --drop: 18%;
+      --x: 40px;
+    }
+    .banner span:nth-child(3) {
+      --drop: 10%;
+      --x: -60px;
+    }
+    .banner span:nth-child(4) {
+      --drop: 22%;
+      --x: 55px;
+    }
+    .banner span:nth-child(5) {
+      --drop: 14%;
+      --x: -35px;
+    }
+    .flow {
+      view-timeline: --circuit;
+    }
+    .flow article {
+      --x: -60px;
+      --y: 20px;
+      animation: unfold var(--ease-out) both;
+      animation-timeline: --circuit;
+      animation-range: cover var(--delay, 0%) cover calc(var(--delay, 0%) + 28%);
+    }
+    .flow .bus {
+      animation: chart linear both;
+      animation-timeline: --circuit;
+      animation-range: cover 20% cover 39%;
+    }
+    .flow a {
+      --size: 0.42;
+      --angle: -15deg;
+      --y: 0px;
+      animation: unfold var(--ease-out) both;
+      animation-timeline: --circuit;
+      animation-range: cover 19% cover 46%;
+    }
+    .flow .chip {
+      animation: wires linear both;
+      animation-timeline: --circuit;
+      animation-range: cover 33% cover 55%;
+    }
+    .show > * {
+      animation: unfold var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: cover 1% cover 42%;
+      --y: 100px;
+    }
+    .show > :is(:first-child, :nth-child(3)) {
+      --x: -12%;
+      --angle: -4deg;
+    }
+    .show > :is(:nth-child(2), :last-child) {
+      --x: 12%;
+      --angle: 4deg;
+    }
+    .show > :nth-child(2) {
+      view-timeline: --screen;
+    }
+    .show .preview {
+      --x: 15%;
+      --y: 17%;
+      transition-property: transform;
+      animation: lift linear both;
+      animation-timeline: --screen;
+      animation-range: cover 4% cover 39%;
+    }
+    .show > :nth-child(3) {
+      view-timeline: --budget;
+    }
+    .receipts span {
+      --x: 40%;
+      --angle: 8deg;
+      animation: unfold var(--ease-out) both;
+      animation-timeline: --budget;
+      animation-range: cover calc(8% + var(--delay, 0%)) cover
+        calc(38% + var(--delay, 0%));
+    }
+    .show progress {
+      animation: chart linear both;
+      animation-timeline: --budget;
+      animation-range: cover 12% cover 46%;
+    }
+    .show > :last-child {
+      view-timeline: --trip;
+    }
+    .show > :last-child svg {
+      animation: flight var(--ease-out) both;
+      animation-timeline: --trip;
+      animation-range: cover 14% cover 50%;
+    }
+    .deck {
+      view-timeline: --deck;
+    }
+    .fan > div {
+      animation: unfold var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 41%;
+      --x: -30%;
+      --angle: -6deg;
+    }
+    .fan > div:nth-child(even) {
+      --x: 30%;
+      --angle: 6deg;
+    }
+    @media (min-width: 901px) and (min-height: 700px) {
+      .deck {
+        padding: 0;
+        height: 155svh;
+      }
+      .stage {
+        position: sticky;
+        top: 0;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .stage .fan {
+        width: 100%;
+      }
+      .stage .fan > div {
+        --size: 0.91;
+        --start: 1;
+        --y: 0px;
+        animation-timeline: --deck;
+        animation-range: cover 38% cover 60%;
+        animation-timing-function: cubic-bezier(0.55, 0.05, 0.24, 1);
+      }
+      .stage .fan > div:first-child {
+        --x: 54%;
+        --angle: 7deg;
+      }
+      .stage .fan > div:nth-child(2) {
+        --x: -54%;
+        --angle: -7deg;
+      }
+      .stage .fan > div:nth-child(3) {
+        --x: 56%;
+        --angle: -8deg;
+      }
+      .stage .fan > div:nth-child(4) {
+        --x: 0px;
+        --y: 25%;
+        --angle: 0deg;
+      }
+      .stage .fan > div:nth-child(5) {
+        --x: -56%;
+        --angle: 8deg;
+      }
+    }
+    footer {
+      view-timeline: --end;
+    }
+    footer .btn {
+      --size: 0.65;
+      --y: 54px;
+      animation: unfold var(--ease-out) both;
+      animation-timeline: --end;
+      animation-range: entry 28% entry 80%;
+    }
+    footer .btn:before {
+      transform-origin: 50% 12%;
+      animation: light linear both;
+      animation-timeline: --end;
+      animation-range: entry 40% entry 98%;
+    }
+    footer .stars {
+      animation: drift linear both;
+      animation-timeline: --end;
+      animation-range: cover 0% cover 50%;
+    }
+  }
+}

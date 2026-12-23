@@ -12,3 +12,4 @@ createRoot(document.getElementById("root")!).render(
     </BrowserRouter>
   </MotionConfig>,
 );
+import "./styles/scroll.css";

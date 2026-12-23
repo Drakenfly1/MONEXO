@@ -652,7 +652,7 @@ label > * {
 }
 .show .preview {
   width: 850px;
-  transform: rotate(-16deg) translate(-8%, 18%);
+  transform: rotate(-16deg) translate(-8%, 9%);
   box-shadow: 0 0 44px #397bff;
   transition: 0.6s;
 }

@@ -17,7 +17,7 @@ Le frontend suit une organisation MVC adaptée à React. Le point d’entrée `s
 - `src/components/` regroupe les éléments réutilisables, de la navigation aux formulaires.
 - `src/styles/` sépare la présentation de base et les transitions interactives.
 
-Avec Vite en cours d’exécution, lancer `node motion-test.mjs` pour vérifier le défilement, les préférences de mouvement, la navigation clavier et la suppression d’une opération. Les animations liées à la position de défilement utilisent les timelines CSS lorsque le navigateur les prend en charge. Sinon, les sections restent lisibles sans cet effet.
+Avec Vite en cours d’exécution, lancer `node motion-test.mjs` pour vérifier le défilement, les préférences de mouvement, la navigation clavier et la suppression d’une opération. Les séquences réversibles de src/styles/scroll.css et les animations liées à la position de défilement utilisent les timelines CSS lorsque le navigateur les prend en charge. Sinon, les sections restent lisibles sans cet effet.
 
 Les graphiques publics illustrent un scénario fixe. `src/models/finance.ts` conserve les écritures en centimes dans Zustand et localStorage. Le solde initial de 10 830 € est augmenté de toutes les écritures. Les flux et le budget portent sur le mois sélectionné. Le plafond est commun aux mois. L’objectif suit une épargne externe.
 

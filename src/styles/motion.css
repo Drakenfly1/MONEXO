@@ -34,34 +34,6 @@
     clip-path: inset(0);
   }
 }
-@keyframes enter-section {
-  from {
-    opacity: 0.3;
-    translate: 0 42px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-@keyframes depth {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 0 85px;
-  }
-}
-@keyframes grow {
-  from {
-    scale: 0.9;
-    opacity: 0.55;
-  }
-  to {
-    scale: 1;
-    opacity: 1;
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   .site,
   main,
@@ -176,36 +148,6 @@
       dialog[open]::backdrop {
         opacity: 0;
       }
-    }
-  }
-  @supports (animation-timeline: view()) {
-    .hero > .stars {
-      animation: depth linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-    .hero + .ribbon,
-    .banner > div:first-child,
-    .flow article,
-    section > h2,
-    footer > p,
-    footer > h2,
-    .show > a {
-      animation: enter-section linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
-    .flow a,
-    .banner > div:last-child,
-    footer > .btn {
-      animation: grow linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 95%;
-    }
-    .show .panes svg[viewBox="0 0 420 148"] {
-      animation: chart linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 35%;
     }
   }
 }
